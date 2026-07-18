@@ -32,6 +32,16 @@ def author_surname(a: str) -> str:
     return parts[-1] if parts else ""
 
 
+def primary_author(raw: str) -> str:
+    """The first-listed author, with role tags dropped, case preserved — a clean
+    query name for the Open Library search. Goodreads packs co-contributors and
+    tags into one field ('Jane Austen, Anna Quindlen (Introduction)'), which the
+    API's author filter rejects wholesale."""
+    first = raw.split(",")[0]                 # drop co-authors/illustrators
+    first = re.sub(r"\(.*?\)", "", first)     # drop "(Goodreads Author)" etc.
+    return " ".join(first.split())
+
+
 def _isbn13_check_digit(first12: str) -> int:
     # ISBN-13 check digit: weights alternate 1,3,1,3,... over the first 12 digits.
     s = sum((1 if i % 2 == 0 else 3) * int(c) for i, c in enumerate(first12))
