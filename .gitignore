@@ -10,5 +10,11 @@ wheels/
 .venv
 
 CLAUDE.md
+.claude/
 
 data/
+
+# Derived model artifacts (regenerate: python -m src.model.fit).
+# results.json is kept — the README quotes its numbers.
+src/model/artifacts/*.joblib
+src/model/artifacts/split.json

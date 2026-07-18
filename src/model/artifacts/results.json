@@ -1,0 +1,263 @@
+{
+  "task": "multi-label genre classification from description",
+  "labels": [
+    "Fiction",
+    "Romance",
+    "Fantasy",
+    "Young Adult",
+    "Contemporary",
+    "Adult",
+    "Nonfiction",
+    "Mystery",
+    "Historical Fiction",
+    "Classics",
+    "Adventure",
+    "Historical"
+  ],
+  "label_blocklist": [
+    "Audiobook",
+    "Novels"
+  ],
+  "n_labels": 12,
+  "n_examples": 44907,
+  "n_train": 35925,
+  "n_test": 8982,
+  "random_seed": 42,
+  "vectorizer": "TfidfVectorizer(1-2gram, min_df=5, max_features=20000, sublinear_tf)",
+  "models": {
+    "naive_bayes": {
+      "micro_f1": 0.6725,
+      "macro_f1": 0.5404,
+      "per_class": {
+        "Fiction": {
+          "precision": 0.8008,
+          "recall": 0.9534,
+          "f1-score": 0.8704,
+          "support": 6265.0
+        },
+        "Romance": {
+          "precision": 0.7662,
+          "recall": 0.7649,
+          "f1-score": 0.7655,
+          "support": 3050.0
+        },
+        "Fantasy": {
+          "precision": 0.8545,
+          "recall": 0.7248,
+          "f1-score": 0.7843,
+          "support": 2965.0
+        },
+        "Young Adult": {
+          "precision": 0.7375,
+          "recall": 0.559,
+          "f1-score": 0.636,
+          "support": 2372.0
+        },
+        "Contemporary": {
+          "precision": 0.7572,
+          "recall": 0.5105,
+          "f1-score": 0.6098,
+          "support": 2102.0
+        },
+        "Adult": {
+          "precision": 0.7112,
+          "recall": 0.1935,
+          "f1-score": 0.3042,
+          "support": 1680.0
+        },
+        "Nonfiction": {
+          "precision": 0.8009,
+          "recall": 0.6292,
+          "f1-score": 0.7047,
+          "support": 1618.0
+        },
+        "Mystery": {
+          "precision": 0.946,
+          "recall": 0.3225,
+          "f1-score": 0.4811,
+          "support": 1575.0
+        },
+        "Historical Fiction": {
+          "precision": 0.7755,
+          "recall": 0.2235,
+          "f1-score": 0.347,
+          "support": 1499.0
+        },
+        "Classics": {
+          "precision": 0.5169,
+          "recall": 0.3588,
+          "f1-score": 0.4235,
+          "support": 1324.0
+        },
+        "Adventure": {
+          "precision": 0.7041,
+          "recall": 0.1846,
+          "f1-score": 0.2926,
+          "support": 1289.0
+        },
+        "Historical": {
+          "precision": 0.8388,
+          "recall": 0.158,
+          "f1-score": 0.2659,
+          "support": 1285.0
+        }
+      }
+    },
+    "logreg": {
+      "micro_f1": 0.7272,
+      "macro_f1": 0.6941,
+      "per_class": {
+        "Fiction": {
+          "precision": 0.8762,
+          "recall": 0.8369,
+          "f1-score": 0.8561,
+          "support": 6265.0
+        },
+        "Romance": {
+          "precision": 0.7707,
+          "recall": 0.8298,
+          "f1-score": 0.7992,
+          "support": 3050.0
+        },
+        "Fantasy": {
+          "precision": 0.8101,
+          "recall": 0.8216,
+          "f1-score": 0.8158,
+          "support": 2965.0
+        },
+        "Young Adult": {
+          "precision": 0.6619,
+          "recall": 0.7884,
+          "f1-score": 0.7196,
+          "support": 2372.0
+        },
+        "Contemporary": {
+          "precision": 0.5897,
+          "recall": 0.7693,
+          "f1-score": 0.6676,
+          "support": 2102.0
+        },
+        "Adult": {
+          "precision": 0.4348,
+          "recall": 0.6429,
+          "f1-score": 0.5187,
+          "support": 1680.0
+        },
+        "Nonfiction": {
+          "precision": 0.7512,
+          "recall": 0.8714,
+          "f1-score": 0.8069,
+          "support": 1618.0
+        },
+        "Mystery": {
+          "precision": 0.6204,
+          "recall": 0.7556,
+          "f1-score": 0.6814,
+          "support": 1575.0
+        },
+        "Historical Fiction": {
+          "precision": 0.5346,
+          "recall": 0.7625,
+          "f1-score": 0.6285,
+          "support": 1499.0
+        },
+        "Classics": {
+          "precision": 0.4955,
+          "recall": 0.7885,
+          "f1-score": 0.6086,
+          "support": 1324.0
+        },
+        "Adventure": {
+          "precision": 0.5086,
+          "recall": 0.7556,
+          "f1-score": 0.608,
+          "support": 1289.0
+        },
+        "Historical": {
+          "precision": 0.5247,
+          "recall": 0.7525,
+          "f1-score": 0.6183,
+          "support": 1285.0
+        }
+      }
+    },
+    "linear_svm": {
+      "micro_f1": 0.7106,
+      "macro_f1": 0.6724,
+      "per_class": {
+        "Fiction": {
+          "precision": 0.8633,
+          "recall": 0.8259,
+          "f1-score": 0.8442,
+          "support": 6265.0
+        },
+        "Romance": {
+          "precision": 0.7505,
+          "recall": 0.802,
+          "f1-score": 0.7754,
+          "support": 3050.0
+        },
+        "Fantasy": {
+          "precision": 0.793,
+          "recall": 0.8024,
+          "f1-score": 0.7977,
+          "support": 2965.0
+        },
+        "Young Adult": {
+          "precision": 0.6585,
+          "recall": 0.7357,
+          "f1-score": 0.6949,
+          "support": 2372.0
+        },
+        "Contemporary": {
+          "precision": 0.5886,
+          "recall": 0.7031,
+          "f1-score": 0.6408,
+          "support": 2102.0
+        },
+        "Adult": {
+          "precision": 0.4251,
+          "recall": 0.547,
+          "f1-score": 0.4784,
+          "support": 1680.0
+        },
+        "Nonfiction": {
+          "precision": 0.79,
+          "recall": 0.83,
+          "f1-score": 0.8095,
+          "support": 1618.0
+        },
+        "Mystery": {
+          "precision": 0.6074,
+          "recall": 0.6946,
+          "f1-score": 0.6481,
+          "support": 1575.0
+        },
+        "Historical Fiction": {
+          "precision": 0.5535,
+          "recall": 0.6838,
+          "f1-score": 0.6118,
+          "support": 1499.0
+        },
+        "Classics": {
+          "precision": 0.5263,
+          "recall": 0.673,
+          "f1-score": 0.5907,
+          "support": 1324.0
+        },
+        "Adventure": {
+          "precision": 0.5154,
+          "recall": 0.6478,
+          "f1-score": 0.5741,
+          "support": 1289.0
+        },
+        "Historical": {
+          "precision": 0.5569,
+          "recall": 0.6584,
+          "f1-score": 0.6034,
+          "support": 1285.0
+        }
+      }
+    }
+  }
+}
