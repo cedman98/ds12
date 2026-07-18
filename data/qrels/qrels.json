@@ -1,0 +1,158 @@
+{
+  "_methodology": "Relevance = books by the named author whose title marks them as part of the work (title+author oracle). Retrieval runs over descriptions \u2014 an independent signal.",
+  "queries": {
+    "harry potter wizard school": {
+      "query": "harry potter wizard school",
+      "relevant": [
+        "1.Harry_Potter_and_the_Half_Blood_Prince",
+        "10.Harry_Potter_Collection",
+        "136251.Harry_Potter_and_the_Deathly_Hallows",
+        "15881.Harry_Potter_and_the_Chamber_of_Secrets",
+        "2.Harry_Potter_and_the_Order_of_the_Phoenix",
+        "2002.Harry_Potter_Schoolbooks_Box_Set",
+        "2337379.The_Harry_Potter_trilogy",
+        "29056083-harry-potter-and-the-cursed-child",
+        "3.Harry_Potter_and_the_Sorcerer_s_Stone",
+        "35613533-harry-potter",
+        "5.Harry_Potter_and_the_Prisoner_of_Azkaban",
+        "6.Harry_Potter_and_the_Goblet_of_Fire",
+        "8.Harry_Potter_Boxed_Set_Books_1_5",
+        "862041.Harry_Potter_Series_Box_Set",
+        "8933944-harry-potter",
+        "99298.The_Harry_Potter_Collection_1_4"
+      ]
+    },
+    "lord of the rings hobbit": {
+      "query": "lord of the rings hobbit",
+      "relevant": [
+        "15241.The_Two_Towers",
+        "17157681-the-hobbit-part-one",
+        "30.J_R_R_Tolkien_4_Book_Boxed_Set",
+        "3141295-the-children-of-hurin-the-silmarillion-the-hobbit-the-lord-of-the-rings",
+        "3263607-the-fellowship-of-the-ring",
+        "33.The_Lord_of_the_Rings",
+        "5907.The_Hobbit_or_There_and_Back_Again",
+        "6554631-j-r-r-tolkien-der-kleine-hobbit-lekt-re",
+        "659469.The_Hobbit",
+        "7332.The_Silmarillion",
+        "838729.The_Return_of_the_King"
+      ]
+    },
+    "hunger games dystopia survival": {
+      "query": "hunger games dystopia survival",
+      "relevant": [
+        "20349441-sampler-only",
+        "2767052-the-hunger-games",
+        "6148028-catching-fire",
+        "7260188-mockingjay",
+        "7938275-the-hunger-games-trilogy-boxset"
+      ]
+    },
+    "pride and prejudice": {
+      "query": "pride and prejudice",
+      "relevant": [
+        "1885.Pride_and_Prejudice",
+        "5899779-pride-and-prejudice-and-zombies",
+        "6693775-pride-and-prejudice-and-zombies",
+        "8732153-pride-and-prejudice"
+      ]
+    },
+    "sherlock holmes detective": {
+      "query": "sherlock holmes detective",
+      "relevant": [
+        "10087767-the-complete-stories-of-sherlock-holmes-volume-1",
+        "10147.The_Complete_Sherlock_Holmes_Volume_I",
+        "10397403-the-complete-sherlock-holmes-tales-of-terror-and-mystery",
+        "13626136-the-complete-stories-of-sherlock-holmes-volume-3",
+        "15710197-sherlock-holmes",
+        "15752536-i-grandi-casi-di-sherlock-holmes-tutti-i-romanzi",
+        "16072510-the-adventure-of-charles-augustus-milverton",
+        "16135705-the-greatest-adventures-of-sherlock-homes",
+        "16163982-the-adventures-of-sherlock-holmes-and-other-stories",
+        "162823.The_Case_Book_of_Sherlock_Holmes",
+        "1848444.A_Scandal_in_Bohemia",
+        "18674889-sherlock-holmes",
+        "188572.The_Complete_Sherlock_Holmes",
+        "194366.The_Return_of_Sherlock_Holmes",
+        "194373.The_Memoirs_of_Sherlock_Holmes",
+        "20324922-sherlock-holmes---the-adventure-of-the-abbey-grange",
+        "2074730.The_Adventure_of_the_Solitary_Cyclist",
+        "3581.Sherlock_Holmes",
+        "3586.The_Complete_Sherlock_Holmes",
+        "3590.The_Adventures_of_Sherlock_Holmes",
+        "3759847-his-last-bow-the-case-book-of-sherlock-holmes",
+        "6408236-der-rote-kreis",
+        "653043.Sherlock_Holmes_Tome_1",
+        "653559.Sherlock_Holmes_and_the_Case_of_the_Hound_of_the_Baskervilles",
+        "76234.The_Original_Illustrated_Sherlock_Holmes",
+        "7693839-de-complete-avonturen-van-sherlock-holmes",
+        "76988.Sherlock_Holmes",
+        "7800410-sherlock-holmes-series-4",
+        "790381.The_Adventure_of_the_Dancing_Men",
+        "8664.The_Sherlock_Holmes_Mysteries",
+        "8936442-classic-sherlock-holmes",
+        "9015611-sherlock-holmes-and-the-adventure-of-the-six-napoleons"
+      ]
+    },
+    "narnia lion witch wardrobe": {
+      "query": "narnia lion witch wardrobe",
+      "relevant": [
+        "100915.The_Lion_the_Witch_and_the_Wardrobe",
+        "11127.The_Chronicles_of_Narnia",
+        "121749.Prince_Caspian",
+        "140225.The_Voyage_of_the_Dawn_Treader",
+        "37684.The_Lion_the_Witch_and_the_Wardrobe",
+        "55792.The_Magician_s_Nephew_The_Lion_The_Witch_and_the_Wardrobe_The_Horse_and_His_Boy",
+        "65605.The_Magician_s_Nephew",
+        "65641.The_Silver_Chair",
+        "84369.The_Last_Battle"
+      ]
+    },
+    "dune arrakis": {
+      "query": "dune arrakis",
+      "relevant": [
+        "105.Chapterhouse",
+        "112.Children_of_Dune",
+        "117.Heretics_of_Dune",
+        "20249.Hunters_of_Dune",
+        "42434.Sandworms_of_Dune",
+        "44439415-god-emperor-of-dune",
+        "44492285-dune-messiah",
+        "44767458-dune",
+        "53764.The_Great_Dune_Trilogy"
+      ]
+    },
+    "twilight vampire romance": {
+      "query": "twilight vampire romance",
+      "relevant": [
+        "11450360-twilight",
+        "1162543.Breaking_Dawn",
+        "13499154-new-moon",
+        "15790912-new-moon",
+        "26860475-twilight-life-and-death",
+        "3090465-the-twilight-saga",
+        "3609763-the-twilight-saga",
+        "41865.Twilight",
+        "428263.Eclipse",
+        "49041.New_Moon",
+        "690926.The_Twilight_Collection",
+        "7619292-twilight",
+        "8726744-the-twilight-saga-complete-collection"
+      ]
+    },
+    "great gatsby": {
+      "query": "great gatsby",
+      "relevant": [
+        "4671.The_Great_Gatsby"
+      ]
+    },
+    "1984 orwell dystopia": {
+      "query": "1984 orwell dystopia",
+      "relevant": [
+        "40961427-1984",
+        "5472.Animal_Farm_1984",
+        "862873.George_Orwell_Omnibus"
+      ]
+    }
+  }
+}

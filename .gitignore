@@ -12,7 +12,9 @@ wheels/
 CLAUDE.md
 .claude/
 
-data/
+data/*
+!data/qrels/
+!data/qrels/**
 
 # Derived model artifacts (regenerate: python -m src.model.fit).
 # results.json is kept — the README quotes its numbers.

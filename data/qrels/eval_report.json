@@ -1,0 +1,270 @@
+{
+  "boolean": {
+    "P@10": 0.25,
+    "R@10": 0.3202,
+    "MAP": 0.3011,
+    "per_query": {
+      "harry potter wizard school": {
+        "P@10": 0.4,
+        "R@10": 0.25,
+        "AP": 0.2292,
+        "n_relevant": 16
+      },
+      "lord of the rings hobbit": {
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "AP": 0.0,
+        "n_relevant": 11
+      },
+      "hunger games dystopia survival": {
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "AP": 0.0,
+        "n_relevant": 5
+      },
+      "pride and prejudice": {
+        "P@10": 0.2,
+        "R@10": 0.5,
+        "AP": 0.3,
+        "n_relevant": 4
+      },
+      "sherlock holmes detective": {
+        "P@10": 0.6,
+        "R@10": 0.1875,
+        "AP": 0.2583,
+        "n_relevant": 32
+      },
+      "narnia lion witch wardrobe": {
+        "P@10": 0.4,
+        "R@10": 0.4444,
+        "AP": 0.4444,
+        "n_relevant": 9
+      },
+      "dune arrakis": {
+        "P@10": 0.6,
+        "R@10": 0.6667,
+        "AP": 0.6508,
+        "n_relevant": 9
+      },
+      "twilight vampire romance": {
+        "P@10": 0.2,
+        "R@10": 0.1538,
+        "AP": 0.1282,
+        "n_relevant": 13
+      },
+      "great gatsby": {
+        "P@10": 0.1,
+        "R@10": 1.0,
+        "AP": 1.0,
+        "n_relevant": 1
+      },
+      "1984 orwell dystopia": {
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "AP": 0.0,
+        "n_relevant": 3
+      }
+    }
+  },
+  "vsm": {
+    "P@10": 0.38,
+    "R@10": 0.4822,
+    "MAP": 0.418,
+    "per_query": {
+      "harry potter wizard school": {
+        "P@10": 0.5,
+        "R@10": 0.3125,
+        "AP": 0.5452,
+        "n_relevant": 16
+      },
+      "lord of the rings hobbit": {
+        "P@10": 0.6,
+        "R@10": 0.5455,
+        "AP": 0.6144,
+        "n_relevant": 11
+      },
+      "hunger games dystopia survival": {
+        "P@10": 0.2,
+        "R@10": 0.4,
+        "AP": 0.2215,
+        "n_relevant": 5
+      },
+      "pride and prejudice": {
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "AP": 0.0301,
+        "n_relevant": 4
+      },
+      "sherlock holmes detective": {
+        "P@10": 0.6,
+        "R@10": 0.1875,
+        "AP": 0.4705,
+        "n_relevant": 32
+      },
+      "narnia lion witch wardrobe": {
+        "P@10": 0.6,
+        "R@10": 0.6667,
+        "AP": 0.7196,
+        "n_relevant": 9
+      },
+      "dune arrakis": {
+        "P@10": 0.8,
+        "R@10": 0.8889,
+        "AP": 0.8683,
+        "n_relevant": 9
+      },
+      "twilight vampire romance": {
+        "P@10": 0.2,
+        "R@10": 0.1538,
+        "AP": 0.1722,
+        "n_relevant": 13
+      },
+      "great gatsby": {
+        "P@10": 0.1,
+        "R@10": 1.0,
+        "AP": 0.25,
+        "n_relevant": 1
+      },
+      "1984 orwell dystopia": {
+        "P@10": 0.2,
+        "R@10": 0.6667,
+        "AP": 0.2879,
+        "n_relevant": 3
+      }
+    }
+  },
+  "bm25": {
+    "P@10": 0.44,
+    "R@10": 0.5452,
+    "MAP": 0.4891,
+    "per_query": {
+      "harry potter wizard school": {
+        "P@10": 0.5,
+        "R@10": 0.3125,
+        "AP": 0.5791,
+        "n_relevant": 16
+      },
+      "lord of the rings hobbit": {
+        "P@10": 0.7,
+        "R@10": 0.6364,
+        "AP": 0.8002,
+        "n_relevant": 11
+      },
+      "hunger games dystopia survival": {
+        "P@10": 0.4,
+        "R@10": 0.8,
+        "AP": 0.5667,
+        "n_relevant": 5
+      },
+      "pride and prejudice": {
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "AP": 0.045,
+        "n_relevant": 4
+      },
+      "sherlock holmes detective": {
+        "P@10": 0.8,
+        "R@10": 0.25,
+        "AP": 0.5068,
+        "n_relevant": 32
+      },
+      "narnia lion witch wardrobe": {
+        "P@10": 0.6,
+        "R@10": 0.6667,
+        "AP": 0.6792,
+        "n_relevant": 9
+      },
+      "dune arrakis": {
+        "P@10": 0.8,
+        "R@10": 0.8889,
+        "AP": 0.8667,
+        "n_relevant": 9
+      },
+      "twilight vampire romance": {
+        "P@10": 0.3,
+        "R@10": 0.2308,
+        "AP": 0.1929,
+        "n_relevant": 13
+      },
+      "great gatsby": {
+        "P@10": 0.1,
+        "R@10": 1.0,
+        "AP": 0.3333,
+        "n_relevant": 1
+      },
+      "1984 orwell dystopia": {
+        "P@10": 0.2,
+        "R@10": 0.6667,
+        "AP": 0.3207,
+        "n_relevant": 3
+      }
+    }
+  },
+  "net": {
+    "P@10": 0.5,
+    "R@10": 0.6522,
+    "MAP": 0.6771,
+    "per_query": {
+      "harry potter wizard school": {
+        "P@10": 1.0,
+        "R@10": 0.625,
+        "AP": 0.7924,
+        "n_relevant": 16
+      },
+      "lord of the rings hobbit": {
+        "P@10": 0.7,
+        "R@10": 0.6364,
+        "AP": 0.7162,
+        "n_relevant": 11
+      },
+      "hunger games dystopia survival": {
+        "P@10": 0.4,
+        "R@10": 0.8,
+        "AP": 0.71,
+        "n_relevant": 5
+      },
+      "pride and prejudice": {
+        "P@10": 0.1,
+        "R@10": 0.25,
+        "AP": 0.2647,
+        "n_relevant": 4
+      },
+      "sherlock holmes detective": {
+        "P@10": 0.4,
+        "R@10": 0.125,
+        "AP": 0.3342,
+        "n_relevant": 32
+      },
+      "narnia lion witch wardrobe": {
+        "P@10": 0.8,
+        "R@10": 0.8889,
+        "AP": 0.8889,
+        "n_relevant": 9
+      },
+      "dune arrakis": {
+        "P@10": 0.8,
+        "R@10": 0.8889,
+        "AP": 0.9437,
+        "n_relevant": 9
+      },
+      "twilight vampire romance": {
+        "P@10": 0.4,
+        "R@10": 0.3077,
+        "AP": 0.3293,
+        "n_relevant": 13
+      },
+      "great gatsby": {
+        "P@10": 0.1,
+        "R@10": 1.0,
+        "AP": 1.0,
+        "n_relevant": 1
+      },
+      "1984 orwell dystopia": {
+        "P@10": 0.3,
+        "R@10": 1.0,
+        "AP": 0.7917,
+        "n_relevant": 3
+      }
+    }
+  }
+}
