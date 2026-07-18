@@ -149,6 +149,8 @@ class _Parser:
         return self._atom()
 
     def _atom(self) -> list[int]:
+        if self._peek() is None:
+            raise ValueError("unexpected end of query")
         tok = self._next()
         if tok == "(":
             node = self._or()
