@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Genre-o-matic{% endblock %}
+{% block content %}
+<h2>Genre-o-matic&trade;</h2>
+<p class="note">Paste a book blurb; our home-grown classifier ({{ classifier|default('logreg') }})
+guesses the genres. Trained on {{ '{:,}'.format(n_examples) if n_examples else 'thousands of' }} descriptions.</p>
+
+<form method="post" action="/ui/predict">
+  <fieldset>
+    <legend>Book description</legend>
+    <textarea name="description" rows="6"
+      placeholder="A young wizard discovers a hidden school of magic and must face a dark lord...">{{ description|e }}</textarea>
+    <div class="row"><button class="btn" type="submit">Classify &raquo;</button></div>
+  </fieldset>
+</form>
+
+{% if predicted %}
+  <fieldset>
+    <legend>Predicted genres</legend>
+    <p>{% for g in predicted %}<span class="tag" style="font-size:12px;padding:3px 11px">{{ g|e }}</span>{% endfor %}</p>
+  </fieldset>
+  <h2>Confidence by genre</h2>
+  <table class="results">
+    {% set lo = ranked[-1][1] %}{% set hi = ranked[0][1] %}
+    {% for g, sc in ranked %}
+    <tr>
+      <td style="width:150px"><b>{{ g|e }}</b></td>
+      <td>
+        {% set pct = 0 if hi==lo else ((sc-lo)/(hi-lo)*100) %}
+        <span class="meter"><i style="width:{{ '%.0f'|format(pct) }}%"></i></span>
+        <span class="dim" style="margin-left:8px">{{ '%.3f'|format(sc) }}</span>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="note">Scores are the classifier's decision-function margins (higher = more confident);
+     the bar is min&ndash;max scaled for display.</p>
+{% endif %}
+{% endblock %}

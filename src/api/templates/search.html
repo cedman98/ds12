@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h2>Search the stacks</h2>
+
+<form method="get" action="/ui/search">
+  <fieldset>
+    <legend>Query</legend>
+    <div class="row">
+      <input type="text" id="q" name="q" value="{{ q|e }}"
+             placeholder="e.g. dystopian survival, or  wizard AND NOT romance">
+      <button class="btn" type="submit">Search &raquo;</button>
+    </div>
+    <div class="row knobs">
+      <label>Method
+        <select name="method">
+          {% for m in methods %}
+          <option value="{{ m }}" {{ 'selected' if m==method else '' }}>{{ m|upper }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Results
+        <input type="text" name="k" value="{{ k }}">
+      </label>
+      <label title="NET only: champion-list speedup">
+        <input type="checkbox" name="use_champions" value="true"
+               {{ 'checked' if use_champions else '' }}> champion lists
+      </label>
+      <label title="BM25 term-frequency saturation">k1
+        <input type="text" name="k1" value="{{ k1 if k1 is not none else '' }}">
+      </label>
+      <label title="BM25 length normalization (0..1)">b
+        <input type="text" name="b" value="{{ b if b is not none else '' }}">
+      </label>
+    </div>
+    <div class="note">
+      BOOLEAN = AND / OR / NOT (unranked set, shown best-quality first) &middot;
+      VSM = tf-idf cosine &middot; BM25 = k1/b tunable &middot;
+      NET = g(d) + cosine (quality-boosted), champion toggle for speed.
+    </div>
+  </fieldset>
+</form>
+
+{% if error %}
+  <p class="err">Query error: {{ error|e }}</p>
+{% elif q %}
+  <p class="note">
+    <b>{{ count }}</b> result(s) for &ldquo;{{ q|e }}&rdquo; via <b>{{ method|upper }}</b>
+    {% if used_champions %}(champion lists){% endif %}
+    in <b>{{ elapsed_ms }} ms</b>.
+  </p>
+  <table class="results">
+    {% for r in results %}
+    <tr>
+      <td class="rank">{{ loop.index }}</td>
+      <td>
+        <span class="score">{{ '%.4f'|format(r.score) }}</span>
+        <span class="title">{{ r.title|e }}</span>
+        <span class="by">by {{ r.author|e }}</span>
+        <div class="meta">
+          {% set full = (r.average_rating|round(0,'floor'))|int %}
+          <span class="stars">{{ '★' * full }}<span class="dim">{{ '☆' * (5-full) }}</span></span>
+          <span class="dim">{{ '%.2f'|format(r.average_rating) }}
+            ({{ '{:,}'.format(r.rating_count) }} ratings){% if r.first_publish_year %}, {{ r.first_publish_year }}{% endif %}</span>
+        </div>
+        <div class="meta">
+          {% for g in r.genres[:6] %}<span class="tag">{{ g|e }}</span>{% endfor %}
+          {% for s in r.subjects[:4] %}<span class="tag" style="background:#f3eefb;border-color:#d8c8ee;color:#7a4fa8">{{ s|e }}</span>{% endfor %}
+        </div>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td class="note">No matches. Try another query or method.</td></tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p class="note">Enter a query above to search {{ '{:,}'.format(num_docs) }} books.</p>
+{% endif %}
+{% endblock %}

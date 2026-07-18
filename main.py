@@ -16,6 +16,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from src.api.endpoints import router as api_router
+from src.api.pages import router as pages_router
 from src.api.service import SearchService
 from src.engine.bm25 import BM25
 from src.engine.index import InvertedIndex
@@ -41,6 +42,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="DS12 Book Search & Genre Classifier", lifespan=lifespan)
 app.include_router(api_router)
+app.include_router(pages_router)
 
 
 @app.get("/health")

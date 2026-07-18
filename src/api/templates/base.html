@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Bookr{% endblock %} &middot; Bookr βeta</title>
+<style>
+  /* ~2006 "Web 2.0": glossy gradients, rounded corners, reflections, big fonts */
+  body{ font:12px/1.55 Tahoma, Verdana, Geneva, sans-serif; color:#2b3a48;
+        margin:0; padding:22px 12px;
+        background:#c8dcee; background:linear-gradient(#eaf3fb, #bcd4ea) fixed; }
+  a{ color:#1a5fa8; } a:visited{ color:#6a4fa8; }
+  .container{ max-width:940px; margin:0 auto; background:#fff;
+        border:1px solid #9db8d4; border-radius:12px;
+        box-shadow:0 3px 14px rgba(30,60,90,.28); overflow:hidden; }
+
+  header{ position:relative; padding:20px 26px 22px;
+        background:linear-gradient(#69a8e6 0%, #3f80c8 48%, #2f6cad 52%, #2a63a0 100%);
+        border-bottom:3px solid #21507f; color:#fff; }
+  header:before{ content:""; position:absolute; left:0; right:0; top:0; height:48%;
+        background:linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,0)); }
+  .logo{ position:relative; font:bold 40px "Trebuchet MS", Tahoma, sans-serif;
+        letter-spacing:-1.5px; text-shadow:0 1px 3px rgba(0,20,50,.45); }
+  .logo b{ color:#ffd24a; } /* the trailing -r, Flickr-style */
+  .logo .reflect{ display:block; margin-top:-8px; font-size:40px; line-height:1;
+        transform:scaleY(-1); opacity:.16;
+        background:linear-gradient(#fff, transparent);
+        -webkit-background-clip:text; background-clip:text; color:transparent; height:16px; overflow:hidden;}
+  .tag-beta{ position:absolute; top:16px; right:22px; font:bold 12px Tahoma;
+        color:#7a4a00; background:linear-gradient(#ffe680,#ffc21e);
+        border:1px solid #e0a400; border-radius:20px; padding:5px 14px;
+        box-shadow:0 1px 3px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6);
+        transform:rotate(6deg); }
+  .tagline{ position:relative; margin-top:2px; font-size:12px; color:#dbeaf9; }
+
+  nav{ background:#e7f1fb; border-bottom:1px solid #bcd4ea; padding:6px 18px 0; }
+  nav a{ display:inline-block; padding:8px 18px; margin-right:4px;
+        text-decoration:none; color:#2f6cad; font-weight:bold;
+        border:1px solid transparent; border-bottom:none; border-radius:7px 7px 0 0; }
+  nav a.active{ background:#fff; border-color:#bcd4ea; }
+
+  main{ padding:22px 26px; }
+  h2{ color:#2f6cad; font-size:18px; margin:0 0 12px; }
+
+  fieldset{ border:1px solid #bcd4ea; border-radius:9px; padding:14px 16px;
+        background:#f5faff; margin:0 0 18px; }
+  legend{ font-weight:bold; color:#2f6cad; padding:0 7px; }
+  label{ font-weight:bold; color:#40536a; }
+  input[type=text], textarea, select{ font:12px Tahoma; color:#2b3a48;
+        border:1px solid #93aec8; border-radius:4px; padding:6px 7px; background:#fff;
+        box-shadow:inset 0 1px 2px rgba(0,0,0,.12); }
+  textarea{ width:100%; box-sizing:border-box; }
+  input#q{ width:54%; font-size:14px; }
+  .row{ margin:8px 0; }
+  .knobs label{ font-weight:normal; color:#5a6b7e; margin-right:14px; }
+  .knobs input[type=text]{ width:46px; text-align:center; }
+
+  .btn{ font:bold 12px Tahoma; color:#fff; cursor:pointer;
+        background:linear-gradient(#8fc0ee, #3f80c8 52%, #2f6cad 54%);
+        border:1px solid #21507f; border-radius:6px; padding:7px 20px;
+        text-shadow:0 -1px 0 rgba(0,20,50,.4);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.2); }
+  .btn:active{ background:linear-gradient(#2f6cad, #3f80c8); }
+
+  .note{ color:#7a8899; font-size:11px; }
+  .err{ background:#ffeaea; border:1px solid #e6a6a6; border-radius:6px;
+        padding:8px 12px; color:#a33; }
+
+  table.results{ width:100%; border-collapse:collapse; }
+  .results td{ padding:9px 8px; border-bottom:1px solid #e7eff7; vertical-align:top; }
+  .results tr:nth-child(even) td{ background:#f3f8fd; }
+  .rank{ color:#9fb4c8; font:bold 16px Tahoma; width:26px; }
+  .title{ font-size:14px; font-weight:bold; color:#1a5296; }
+  .by{ color:#6a7889; }
+  .meta{ margin-top:3px; }
+  .stars{ color:#f5a623; letter-spacing:1px; }
+  .dim{ color:#9aa8b6; }
+  .tag{ display:inline-block; background:#eaf3fb; border:1px solid #bcd6ee;
+        border-radius:11px; padding:1px 9px; font-size:10px; color:#2f6cad; margin:1px 2px 1px 0; }
+  .score{ float:right; background:#fffae0; border:1px solid #f0dfa0; border-radius:4px;
+        padding:2px 7px; font-family:"Courier New",monospace; color:#9a7400; }
+
+  .meter{ display:inline-block; width:170px; height:14px; vertical-align:middle;
+        background:#e6eef5; border:1px solid #bcd6ee; border-radius:3px; overflow:hidden; }
+  .meter > i{ display:block; height:100%;
+        background:linear-gradient(#8ad05a, #4a9a2a); }
+
+  footer{ text-align:center; color:#8496a8; font-size:11px; padding:14px;
+        border-top:1px solid #e7eff7; background:#f5faff; }
+  .w2badge{ display:inline-block; background:linear-gradient(#5a5a5a,#2b2b2b);
+        color:#fff; font:bold 10px Tahoma; padding:2px 8px; border-radius:9px;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.25); }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag-beta">βeta</span>
+      <div class="logo">Book<b>r</b><span class="reflect">Bookr</span></div>
+      <div class="tagline">hand-rolled book search &amp; genre classification &middot; est. MMVII</div>
+    </header>
+    <nav>
+      <a href="/ui/search" class="{{ 'active' if page=='search' else '' }}">Search</a>
+      <a href="/ui/predict" class="{{ 'active' if page=='predict' else '' }}">Genre-o-matic</a>
+    </nav>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      Powered by hand-written tf&#8209;idf, cosine &amp; BM25 &middot; no search libraries were harmed
+      &middot; <span class="w2badge">WEB 2.0</span>
+    </footer>
+  </div>
+</body>
+</html>
