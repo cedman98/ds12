@@ -59,9 +59,17 @@ class VSM:
                 sq[doc] += w * w
         return [math.sqrt(x) for x in sq]
 
-    def score(self, query: str, k: int | None = 10) -> list[tuple[int, float]]:
+    def score(
+        self,
+        query: str,
+        k: int | None = 10,
+        candidates: set[int] | None = None,
+    ) -> list[tuple[int, float]]:
         """Rank documents by cosine similarity to `query`. Returns
-        (internal_doc_id, score) descending; ties broken by doc id."""
+        (internal_doc_id, score) descending; ties broken by doc id.
+
+        If `candidates` is given, only those docs are scored — this is the hook
+        champion lists use to restrict scoring to a promising subset."""
         q_terms = preprocess(query)                      # SAME pipeline as docs
         if not q_terms:
             return []
@@ -82,6 +90,8 @@ class VSM:
         for term, wq in q_weights.items():
             idf = self.idf(term)
             for doc, positions in self.index.postings.get(term, {}).items():
+                if candidates is not None and doc not in candidates:
+                    continue
                 dots[doc] += wq * tf_weight(len(positions)) * idf
 
         ranked: list[tuple[int, float]] = []
