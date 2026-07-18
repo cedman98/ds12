@@ -130,6 +130,9 @@ def load_goodreads(
 
 
 if __name__ == "__main__":
+    if not RAW_CSV.exists():
+        print(f"downloading dataset -> {RAW_CSV} ...")
+        download_goodreads()
     books = load_goodreads()
     with_isbn = sum(1 for b in books if b.isbn13)
     with_genre = sum(1 for b in books if b.genres)
