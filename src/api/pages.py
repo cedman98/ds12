@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from .models import SearchMethod
-from .service import SearchService
+from .service import SearchService, parse_knob
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 router = APIRouter()
@@ -34,15 +34,17 @@ def ui_search(
     method: SearchMethod = SearchMethod.vsm,
     k: int = Query(10, ge=1, le=100),
     use_champions: bool = False,
-    k1: float | None = None,
-    b: float | None = None,
+    k1: str | None = None,
+    b: str | None = None,
 ) -> HTMLResponse:
     service = get_service(request)
     results, elapsed_ms, error, count = [], None, None, 0
     if q.strip():
         try:
             t0 = time.perf_counter()
-            results = service.search(q, method.value, k, use_champions, k1, b)
+            # Blank knob -> None -> BM25 uses its defaults (see parse_knob).
+            results = service.search(q, method.value, k, use_champions,
+                                     parse_knob(k1), parse_knob(b))
             elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
             count = len(results)
         except ValueError as exc:

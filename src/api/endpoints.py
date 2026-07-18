@@ -12,7 +12,7 @@ from .models import (
     SearchMethod,
     SearchResponse,
 )
-from .service import SearchService
+from .service import SearchService, parse_knob
 
 router = APIRouter()
 
@@ -28,14 +28,16 @@ def search(
     method: SearchMethod = SearchMethod.vsm,
     k: int = Query(10, ge=1, le=100),
     use_champions: bool = Query(False, description="net only: champion-list speedup"),
-    k1: float | None = Query(None, ge=0, description="bm25 term-freq saturation"),
-    b: float | None = Query(None, ge=0, le=1, description="bm25 length normalization"),
+    k1: str | None = Query(None, description="bm25 term-freq saturation (blank = default 1.5)"),
+    b: str | None = Query(None, description="bm25 length normalization (blank = default 0.75)"),
 ) -> SearchResponse:
     service = get_service(request)
     t0 = time.perf_counter()
     try:
-        hits = service.search(q, method.value, k, use_champions, k1, b)
-    except ValueError as exc:                        # malformed Boolean query
+        # Blank knob -> None -> BM25 falls back to its defaults (see parse_knob).
+        hits = service.search(q, method.value, k, use_champions,
+                              parse_knob(k1), parse_knob(b))
+    except ValueError as exc:               # malformed Boolean query or bad k1/b
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     elapsed = (time.perf_counter() - t0) * 1000
     return SearchResponse(

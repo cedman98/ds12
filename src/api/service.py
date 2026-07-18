@@ -11,6 +11,22 @@ from ..engine.boolean import search_boolean
 CLASSIFIER_NAME = "logreg"   # best micro/macro-F1 in artifacts/results.json
 
 
+def parse_knob(value: str | float | None) -> float | None:
+    """Coerce a BM25 knob (k1/b) from the request into a float or None.
+
+    HTML forms submit an *empty string* for a blank input, and query strings
+    can carry ``k1=``; both must mean "unset" so BM25 uses its defaults
+    (k1=1.5, b=0.75) rather than raising. A whitespace/blank value -> None.
+    """
+    if value is None:
+        return None
+    if isinstance(value, str):
+        value = value.strip()
+        if not value:
+            return None
+    return float(value)
+
+
 class SearchService:
     def __init__(self, corpus, index, vsm, bm25, quality, predictor) -> None:
         self.index = index

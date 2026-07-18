@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.api.service import SearchService
+from src.api.service import SearchService, parse_knob
 from src.engine.bm25 import BM25
 from src.engine.index import InvertedIndex
 from src.engine.quality import Quality
@@ -55,6 +55,32 @@ def test_vsm_search_returns_ranked_hits(service):
 
 def test_bm25_knobs_are_accepted(service):
     hits = service.search("wizard", method="bm25", k=5, k1=1.2, b=0.5)
+    assert {h["doc_id"] for h in hits} == {"A", "B"}
+
+
+def test_parse_knob_blank_is_none():
+    # A blank form field / empty query param must mean "use the BM25 default",
+    # not crash. None passes straight through to BM25's own defaults.
+    assert parse_knob("") is None
+    assert parse_knob("   ") is None
+    assert parse_knob(None) is None
+
+
+def test_parse_knob_numeric():
+    assert parse_knob("1.5") == 1.5
+    assert parse_knob("0") == 0.0
+    assert parse_knob(0.75) == 0.75
+
+
+def test_parse_knob_garbage_raises_valueerror():
+    with pytest.raises(ValueError):
+        parse_knob("abc")
+
+
+def test_bm25_blank_knobs_fall_back_to_defaults(service):
+    # Reproduces the reported bug: blank k1/b must not break BM25.
+    hits = service.search("wizard", method="bm25", k=5,
+                          k1=parse_knob(""), b=parse_knob(""))
     assert {h["doc_id"] for h in hits} == {"A", "B"}
 
 
@@ -107,3 +133,9 @@ def test_http_endpoints_end_to_end():
 
         r = client.get("/search", params={"q": "wizard AND (", "method": "boolean"})
         assert r.status_code == 400
+
+        # blank k1/b (as a browser form submits them) must be accepted, not 422
+        r = client.get("/search", params={"q": "wizard school", "method": "bm25",
+                                          "k1": "", "b": ""})
+        assert r.status_code == 200
+        assert r.json()["count"] > 0
